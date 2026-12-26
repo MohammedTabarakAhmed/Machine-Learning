@@ -1,1 +1,15 @@
+.env
+.env.*
+!.env.example
+*.key
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/request_count.json
+assets/plots/.cache/
 *.pkl
