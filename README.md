@@ -1,10 +1,12 @@
 # Machine Learning Model Showcase
 
+[About Pipeline](https://machine-learning-an2tgt4cwfz8hmgyubndcg.streamlit.app/About_Pipeline)
+
 This repository is a hands-on tour of machine learning: the live catalog lets a recruiter explore model examples from the notebooks, inspect their evaluation plots, and try small sample predictions without installing a machine-learning environment or connecting an external service.
 
 ## Live demo
 
-[Live demo](PASTE_STREAMLIT_URL_HERE)
+[Live demo](https://machine-learning-an2tgt4cwfz8hmgyubndcg.streamlit.app/About_Pipeline)
 
 ## What this demonstrates
 
