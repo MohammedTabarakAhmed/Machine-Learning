@@ -15,11 +15,24 @@ REPO_URL = "https://github.com/MohammedTabarakAhmed/Machine-Learning"
 
 
 def configure_page(title: str, page_icon: str = "📊") -> None:
-    st.set_page_config(layout="centered", page_title=title, page_icon=page_icon)
+    st.set_page_config(layout="centered", page_title=title)
     st.markdown(
         """
         <style>
-        .block-container { max-width: 720px; padding-top: 2rem; padding-bottom: 3rem; }
+        .block-container { max-width: 720px; padding-top: 1.5rem; padding-bottom: 3rem; }
+        h1 { font-size: 2rem !important; line-height: 1.15; }
+        h2, h3 { font-size: 1.25rem !important; }
+        [data-testid="stVerticalBlock"] { gap: 0.75rem; }
+        [data-testid="stTable"] { overflow-x: auto; }
+        [data-testid="stContainer"] { height: 100%; }
+        .model-card { min-height: 520px; height: 520px; }
+        .model-card [data-testid="stImage"] { height: 220px; overflow: hidden; }
+        @media (max-width: 640px) {
+          .block-container { padding-left: 1rem; padding-right: 1rem; }
+          div[data-testid="column"] { width: 100% !important; flex: 1 1 100% !important; }
+          div[data-testid="stHorizontalBlock"] { flex-direction: column; }
+          .model-card { min-height: 0; height: auto; }
+        }
         .demo-footer { color: #59606d; text-align: center; padding-top: 2rem; border-top: 1px solid #d7d4cc; }
         div[data-testid="stButton"] button { border-radius: 8px; min-height: 2.5rem; }
         </style>
@@ -78,6 +91,7 @@ def render_home() -> None:
         row = st.columns([1, 1])
         for column, model in zip(row, filtered[index:index + 2]):
             with column:
+                st.markdown('<div class="model-card">', unsafe_allow_html=True)
                 with st.container(border=True):
                     st.subheader(model["display_name"])
                     st.caption(f'{model["task_type"].title()} · {model["algorithm"]}')
@@ -90,7 +104,8 @@ def render_home() -> None:
                     if st.button("Open model", key=f'open-{model["id"]}', type="secondary", use_container_width=True):
                         st.query_params["model"] = model["id"]
                         st.session_state["selected_model"] = model["id"]
-                        st.switch_page("pages/1_Model_Detail.py")
+                        st.rerun()
+                st.markdown('</div>', unsafe_allow_html=True)
     _common_end("The gallery is generated from the catalog module. Models train lazily from bundled or deterministic sample data; no external service or API key is used.")
 
 
@@ -185,7 +200,10 @@ def _render_plots(model: dict) -> None:
                         "projection": "Each point is a sample projected onto two components; color is the dataset label.",
                     }
                     stem = Path(path).stem
-                    caption = f'{stem.replace("_", " ").title()}: {captions.get(stem, "Read as a diagnostic summary for this sample.")}'
+                    caption = captions.get(
+                        stem,
+                        f"This plot summarizes {stem.replace('_', ' ')} for this sample.",
+                    )
                     st.image(str(image), caption=caption, use_container_width=True)
                 else:
                     st.caption(f"{Path(path).stem.replace('_', ' ').title()} will appear after running scripts/generate_plots.py.")
